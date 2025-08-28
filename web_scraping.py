@@ -20,4 +20,10 @@ for i in range(len(job_titles)):
     company_name.append(companies[i].text)
     location_name.append(location_names[i].text)
     skills.append(job_skills[i].text)
-print(skills)
+
+fileList = [job_name,company_name,location_name,skills]
+exported = zip_longest(*fileList)
+with open("/Users/DELL/joptest.csv","w") as myFile:
+    wr=csv.writer(myFile)
+    wr.writerow(["Jop Title","Company Name","Location","skills"])
+    wr.writerows(exported)
